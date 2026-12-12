@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://minjuuuun.github.io/rehearsal-cue-timer/sitemap.xml
