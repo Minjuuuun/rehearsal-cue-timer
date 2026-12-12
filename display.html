@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cue display — Rehearsal Cue Timer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="display" class="display">
+<main id="disp" data-status="waiting" data-over="false">
+  <div id="d-status" class="d-status">Waiting for the timer window…</div>
+  <div id="d-title" class="d-title"></div>
+  <div id="d-time" class="d-time">--:--</div>
+  <div id="d-sub" class="d-sub"></div>
+  <div class="bar"><div id="bar-fill"></div></div>
+  <div id="d-next" class="d-next"></div>
+  <button id="btn-full" type="button" class="ghost">Fullscreen</button>
+</main>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

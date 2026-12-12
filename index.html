@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rehearsal Cue Timer — time each part of your talk</title>
+<meta name="description" content="Free presentation rehearsal timer. Set a target for each section, press Enter at every slide change, and download plan vs. actual as CSV. Runs in your browser; nothing is uploaded.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="controller">
+<header class="top">
+  <h1>Rehearsal Cue Timer</h1>
+  <nav aria-label="Guides"><a href="guides/10-minute-talk.html">10-minute talk guide</a><a href="guides/rehearsal-timing.html">Rehearsal timing guide</a></nav>
+</header>
+
+<main>
+<section id="plan-panel" aria-labelledby="plan-h">
+  <h2 id="plan-h">1. Plan</h2>
+  <p class="hint">One section per line: <code>title</code>, a tab, then the target time (<code>m:ss</code> or seconds). 1–20 sections. Paste straight from a spreadsheet.</p>
+  <label for="plan-text" class="sr">Plan</label>
+  <textarea id="plan-text" rows="7" spellcheck="false"></textarea>
+  <div class="row">
+    <button id="btn-demo" type="button" class="ghost">Load 10-minute demo</button>
+    <button id="btn-apply" type="button">Set plan</button>
+    <span id="plan-total" class="muted" aria-live="polite"></span>
+  </div>
+  <ul id="plan-errors" class="errors" role="alert"></ul>
+</section>
+
+<section id="run-panel" aria-labelledby="run-h" hidden>
+  <h2 id="run-h">2. Rehearse</h2>
+  <div class="clock" aria-live="off">
+    <div id="seg-count" class="muted"></div>
+    <div id="seg-title" class="seg-title"></div>
+    <div id="time-main" class="time" data-over="false">0:00</div>
+    <div id="time-sub" class="muted"></div>
+    <div class="bar"><div id="bar-fill"></div></div>
+    <div id="next-title" class="muted"></div>
+  </div>
+  <div class="row controls">
+    <button id="btn-toggle" type="button">Start</button>
+    <button id="btn-next" type="button">Next section</button>
+    <button id="btn-skip" type="button" class="ghost">Skip</button>
+    <button id="btn-reset" type="button" class="ghost">Restart</button>
+    <button id="btn-display" type="button" class="ghost">Open display window</button>
+  </div>
+  <p class="hint">Keys: <kbd>Space</kbd> start / pause / resume · <kbd>Enter</kbd> next section. Keys are ignored while you type in a field.</p>
+</section>
+
+<section id="result-panel" aria-labelledby="res-h" hidden>
+  <h2 id="res-h">3. Result</h2>
+  <div class="table-wrap">
+  <table id="result-table">
+    <thead><tr><th>#</th><th>Section</th><th>Target</th><th>Actual</th><th>Diff</th></tr></thead>
+    <tbody></tbody>
+    <tfoot></tfoot>
+  </table>
+  </div>
+  <div class="row"><button id="btn-csv" type="button">Download result.csv</button><span class="muted">Positive diff = you ran over.</span></div>
+</section>
+</main>
+
+<footer>Everything runs in this page. Titles and times never leave your browser. <a href="guides/10-minute-talk.html">How to plan a 10-minute talk</a></footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
